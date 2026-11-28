@@ -53,3 +53,29 @@ sky130_fd_sc_hd cells).
 | Flip-flops | 27 (8 value, 8 accumulator, 8 frame counter, PDM, PWM, strobe) |
 
 The filter ripple figures in "How to test" are calculated from the pulse spacing at a 10 MHz clock, not measured.
+
+## Figures
+
+![pdm block diagram](images/pdm-block-diagram.svg)
+
+*Block diagram, drawn from src/project.v.*
+
+![pdm gate level schematic](images/pdm-gate-level-schematic.svg)
+
+*Gate-level schematic generated from src/project.v with yosys (generic gates) and netlistsvg. The layout uses sky130 standard cells; this view shows the same logic.*
+
+![pdm vs pwm waveform](images/pdm-vs-pwm-waveform.svg)
+
+*PDM (uo[0]) and PWM (uo[2]) for X = 1, 64, 128 and 255, two 256-clock frames each. Gate-level netlist after layout, functional simulation (Icarus Verilog, sky130 functional cell models), 10 MHz clock.*
+
+![pdm rc ripple](images/pdm-rc-ripple.svg)
+
+*Ripple after a 10 kOhm, 10 nF low-pass filter, computed exactly (discrete RC solution in 100 ns steps) on the bitstreams of the same gate-level run, with the pin taken as an ideal 0 V / 3.3 V source and the filter settled. Peak-to-peak ripple for X = 1, 64, 128, 255: PDM 3.29, 2.48, 1.65, 3.29 mV; PWM 3.29, 158.3, 211.0, 3.29 mV.*
+
+![pdm transfer](images/pdm-transfer.svg)
+
+*Average output for every X from 0 to 255 (the third 256-clock frame at each value, same gate-level run, 3.3 V high level). It equals 3.3 V x X / 256 for every code: each frame holds exactly X ones.*
+
+![pdm layout](images/pdm-layout.png)
+
+*Layout of the micro tile (70.38 x 51.68 um), rendered by Tiny Tapeout's flow (LibreLane 3.0.14) on a local run of the same sources.*
