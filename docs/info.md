@@ -31,3 +31,25 @@ The worst case is X = 1 or X = 255: one pulse per frame, 25.6 us apart at 10 MHz
 ## External hardware
 
 One resistor and one capacitor (values above), and a voltmeter or oscilloscope. A second RC on uo[2] is optional, for the PWM comparison.
+
+## Results
+
+Designed on Robutler (https://robutler.ai). The layout is made by Tiny Tapeout's standard flow (LibreLane 3.0.14, sky130A,
+sky130_fd_sc_hd cells).
+
+| Check | Result |
+|---|---|
+| cocotb tests, RTL | 3 of 3 pass (ones per 256-clock frame equal X for X = 0, 1, 64, 128, 200, 255 on PDM and PWM; strobe period 256; PDM alternates every clock at X = 128) |
+| cocotb tests, gate-level netlist after layout | 3 of 3 pass |
+| Tiny Tapeout precheck (GitHub action) | pass |
+| Magic DRC / LVS / antenna | 0 / 0 / 0 errors |
+| Setup slack, 20 ns clock constraint | +12.38 ns worst (ss, 100 C, 1.60 V); +13.98 ns (tt, 25 C, 1.80 V); +14.69 ns (ff, -40 C, 1.95 V) |
+| Hold slack | +0.107 ns worst (ff, -40 C, 1.95 V); +0.31 ns (tt, 25 C, 1.80 V); +0.83 ns (ss, 100 C, 1.60 V) |
+
+| Area | Value |
+|---|---|
+| Die (micro tile) | 70.38 x 51.68 um (3,637 um2), core 2,999 um2 |
+| Standard cells | 209 placed, 1,864 um2, 62.2 % of the core |
+| Flip-flops | 27 (8 value, 8 accumulator, 8 frame counter, PDM, PWM, strobe) |
+
+The filter ripple figures in "How to test" are calculated from the pulse spacing at a 10 MHz clock, not measured.
