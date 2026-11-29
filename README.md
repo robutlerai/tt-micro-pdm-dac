@@ -4,7 +4,8 @@
 
 A Tiny Tapeout micro tile: a first-order sigma-delta modulator that turns an 8-bit value into a 1-bit pulse-density stream. With an external RC filter it works as a DAC. A PWM output of the same value is included for comparison. The datasheet has a demo board test with the expected voltages.
 
-Designed with REDA on Robutler (https://robutler.ai). The layout is REDA's own and is submitted as a custom GDS.
+Designed with REDA on Robutler (https://robutler.ai). The layout is REDA's own and is submitted as a custom GDS. Setup and hold are met at 10 ns at the ss, tt and ff corners in
+REDA's timing (extracted parasitics with crosstalk), and the gate-level tests pass with REDA's SDF delays at each corner.
 
 - Datasheet: [docs/info.md](docs/info.md)
 - Design: [src/project.v](src/project.v)

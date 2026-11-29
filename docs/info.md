@@ -95,17 +95,31 @@ REDA. Tiny Tapeout's precheck is Tiny Tapeout's own.
 |---|---|
 | cocotb tests, RTL | 6 of 6 pass (reset state; ones per frame equal X for X = 0, 1, 64, 128, 200, 255 and then for every X from 0 to 255, on PDM and PWM; strobe period 256; PDM alternates every clock at X = 128; every output bit on every clock equal to a register model over 4,977 clocks with X changing mid-frame) |
 | cocotb tests, gate-level netlist of REDA's layout | 6 of 6 pass, the same tests |
+| cocotb tests, gate level with REDA's SDF delays at ss, tt and ff | 6 of 6 pass at each corner |
 | Tiny Tapeout precheck (tt-support-tools 21568ef7, local run) | pass, 17 checks, 0 failures, 0 errors; Magic DRC count 0 |
 | DRC (REDA) | clean, 436 of 436 rule records evaluated |
 | LVS (REDA) | match, certified, 1,320 devices |
 | Routing | 168 of 168 nets, top layer met3, antenna clean |
-| Setup slack, 10 ns clock, tt 25 C 1.80 V, extracted parasitics with crosstalk | +7.828 ns worst |
-| Hold slack, same conditions, inputs changing at the clock edge | +0.194 ns worst |
+| Timing (REDA), 10 ns clock, ss, tt and ff corners, extracted parasitics with crosstalk | met at all three: worst setup +5.524 ns (ss, inputs 2 ns late), worst hold +0.095 ns (ff) |
 
-Timing was run at the typical corner only (tt, 25 C, 1.80 V); REDA's flow carries no slow or fast corner and has no
-hold-repair step. Hold passes with the inputs changing exactly at the clock edge (+0.194 ns) and with them changing 2 ns
-after it (+0.267 ns; setup +7.380 ns then). `ui_in` is read once per 256-clock frame, so a value that changes near a frame
-boundary is taken at that boundary or at the next one.
+Timing was run with REDA's timing engine on the routed netlist and its extracted parasitics with crosstalk, at three
+corners of the sky130_fd_sc_hd cells, once with the inputs changing at the clock edge and once with them changing 2 ns
+after it. One extraction (the kit's nominal wire resistance and capacitance) serves all three corners; the corner sets the
+cells' process, supply and temperature. Setup and hold are met at every corner at 10 ns, without a hold-repair step.
+
+| Corner | Setup slack | Hold slack | Setup, inputs 2 ns late | Hold, inputs 2 ns late |
+|---|---|---|---|---|
+| ss, 100 C, 1.60 V | +5.610 ns | +0.380 ns | +5.524 ns | +0.529 ns |
+| tt, 25 C, 1.80 V | +7.828 ns | +0.194 ns | +7.380 ns | +0.267 ns |
+| ff, -40 C, 1.95 V | +8.602 ns | +0.095 ns | +7.602 ns | +0.168 ns |
+
+The gate-level tests were also run with the timed cell models and an SDF that REDA wrote for each corner (cell delays,
+setup and hold checks, and the wire delays from the extraction, without crosstalk). Icarus applied all of it except the
+wire delays between the pins and the first or last cell (0.7 ps at most) and the edge-specific delay arcs of the 3 xnor2 cells, which
+the cell models declare without an edge.
+
+`ui_in` is read once per 256-clock frame, so a value that changes near a frame boundary is taken at that boundary or at
+the next one.
 
 | Area | Value |
 |---|---|
