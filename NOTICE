@@ -1,0 +1,14 @@
+Sigma-delta PDM DAC (tt_um_robutler_pdm_dac)
+Copyright 2026 Robutler
+
+src/project.v, test/test.py and the figures in docs/images were written for this project (Apache-2.0, see LICENSE).
+
+This project was started from the Tiny Tapeout digital template.
+
+  https://github.com/TinyTapeout/ttsky-verilog-template at commit a42e6662fab316e93b4e26399e21d41664a460b7
+  for shuttle ttsky26e (Tiny Tapeout SKY 26e, sky130A)
+  template licence: Apache-2.0 (see LICENSE)
+
+Hardened by REDA: gds/tt_um_robutler_pdm_dac.gds, lef/tt_um_robutler_pdm_dac.lef and gl/tt_um_robutler_pdm_dac.v are that
+layout, its LEF and its powered gate-level netlist. Tiny Tapeout's custom GDS action (.github/workflows/gds.yaml) takes
+them as they are: nothing is built again from src/, which holds the RTL the layout was made from.

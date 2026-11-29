@@ -2,13 +2,14 @@
 
 # Sigma-delta PDM DAC
 
-A Tiny Tapeout micro tile: a first-order sigma-delta modulator that turns an 8-bit value into a 1-bit pulse-density stream. With an external RC filter it works as a DAC. A PWM output of the same value is included for comparison.
+A Tiny Tapeout micro tile: a first-order sigma-delta modulator that turns an 8-bit value into a 1-bit pulse-density stream. With an external RC filter it works as a DAC. A PWM output of the same value is included for comparison. The datasheet has a demo board test with the expected voltages.
 
-Designed on Robutler (https://robutler.ai). The layout is made by Tiny Tapeout's standard flow (LibreLane).
+Designed with REDA on Robutler (https://robutler.ai). The layout is REDA's own and is submitted as a custom GDS.
 
 - Datasheet: [docs/info.md](docs/info.md)
 - Design: [src/project.v](src/project.v)
 - Tests (cocotb, RTL and gate level): [test/](test/)
+- Credits and licences: [NOTICE](NOTICE)
 
 Tile size: micro (clk, rst_n, ui_in and uo_out only). Shuttle: Tiny Tapeout SKY 26e.
 
@@ -20,7 +21,7 @@ pip install -r requirements.txt
 make            # RTL
 ```
 
-The gate-level test runs in the GitHub `gds` workflow on the hardened netlist.
+The gate-level test runs locally on REDA's netlist: `cp ../gl/tt_um_robutler_pdm_dac.v gate_level_netlist.v && make GATES=yes` (needs `PDK_ROOT` with sky130A).
 
 ## About Tiny Tapeout
 
